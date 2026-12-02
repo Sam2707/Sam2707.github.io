@@ -880,65 +880,132 @@ body .card.card-white:not(:hover):not(.touched){background:#fff}
 @media(max-width:900px){.gov-split.gov-shot{grid-template-columns:1fr}}
 
 /* Token architecture */
-.tok{--line:var(--brand-mid);--g:24px;--stem:28px;margin-top:var(--space-12)}
-.tok-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-8);margin-bottom:var(--space-36)}
-.tok-legend span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:var(--radius-full);background:var(--brand-wash);color:var(--stat-ink)}
-.tok-legend i{font-style:normal;color:var(--ink-3)}
-.tok-top{display:flex;flex-direction:column;align-items:center;gap:var(--space-8)}
-.tok-btn{font:600 14px/20px 'Open Sans',var(--sans);text-transform:uppercase;letter-spacing:0;color:#fff;background:#0070B7;
-  border:1px solid #0070B7;border-radius:3px;padding:9px 24px;min-height:40px;cursor:default}
-.tok-meta{font-size:13px;color:var(--ink-3)}
-.tok-stem{width:2px;height:var(--stem);margin:var(--space-8) auto 0;background:var(--line)}
-.tok-cols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);padding-top:var(--stem)}
-.tok-cols::before{content:"";position:absolute;top:0;height:2px;background:var(--line);
-  left:calc((100% - 3 * var(--g)) / 8);right:calc((100% - 3 * var(--g)) / 8)}
-.tok-col{position:relative;display:flex;flex-direction:column}
-.tok-col::before{content:"";position:absolute;top:calc(var(--stem) * -1);left:calc(50% - 1px);width:2px;height:var(--stem);background:var(--line)}
-.tok-name{align-self:center;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:var(--space-8)}
-.tok-card{background:#fff;border:1px solid var(--rule);border-radius:var(--radius-12);padding:var(--space-16);
-  display:flex;flex-direction:column;gap:var(--space-12);box-shadow:var(--shadow-1)}
-.tok-card.sem{border-color:var(--brand-stroke)}
-.tok-card.prim{position:relative;margin-top:var(--stem);background:var(--sunken)}
-.tok-card.prim::before{content:"";position:absolute;top:calc(var(--stem) * -1 - 1px);left:calc(50% - 1px);width:2px;height:var(--stem);background:var(--line)}
-.tok-tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
-.prim .tok-tag{color:var(--ink-3)}
-.tok-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.tok-rows li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13px;line-height:1.35;color:var(--ink-2)}
-.tok-rows li.noswatch{grid-template-columns:minmax(0,1fr) auto}
-.tok-rows code{font:500 12px/1.35 var(--mono);color:var(--ink);overflow-wrap:anywhere}
-.tok-rows span{font:500 12px/1.35 var(--mono);color:var(--ink-3);text-align:right}
-.tok-sw{width:16px;height:16px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(16,24,40,.12)}
-.tok-ramp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-radius:6px;overflow:hidden}
-.tok-ramp i{display:grid;place-items:end center;height:40px;padding-bottom:4px;background:var(--c);font:600 9px/1 var(--mono);font-style:normal;color:#102D4D}
-.tok-ramp i:nth-child(n+7){color:#fff}
-.tok-ramp{margin-bottom:var(--space-12)}
-.tok-ramp i.on{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #0b1f38;font-weight:800}
-.tok-note{font-size:12px;line-height:1.45;color:var(--ink-3)}
-.tok-bars{display:grid;gap:6px}
-.tok-bars div{display:grid;grid-template-columns:72px 1fr 34px;align-items:center;gap:8px;font:500 11px/1 var(--mono);color:var(--ink-3)}
-.tok-bars b{display:block;height:8px;width:var(--w);border-radius:2px;background:var(--brand-mid)}
-.tok-bars .on{color:var(--ink)}
-.tok-bars .on b{background:var(--brand)}
-.tok-type{font:600 14px/20px 'Open Sans',var(--sans);text-transform:uppercase;color:var(--ink);padding:10px 12px;border:1px dashed var(--brand-stroke);border-radius:6px;text-align:center}
-.tok-scale{display:grid;gap:4px}
-.tok-scale div{display:flex;justify-content:space-between;gap:8px;font:500 12px/1.4 var(--mono);color:var(--ink-3);padding:3px 6px;border-radius:4px}
-.tok-scale .on{background:var(--brand-wash);color:var(--ink)}
-.tok-shapes{display:flex;justify-content:space-around;align-items:flex-end;gap:8px}
-.tok-shapes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px/1.3 var(--mono);color:var(--ink-3);text-align:center}
-.tok-shapes b{display:block;width:44px;height:28px;background:var(--brand-wash);border:2px solid var(--brand)}
-.tok-shapes .on figcaption{color:var(--ink)}
+/* Token architecture: compact inspector */
+.tk{margin-top:var(--space-12);border:1px solid var(--rule);border-radius:var(--radius-16);background:var(--surface);box-shadow:var(--shadow-1);overflow:hidden}
+.tk-props{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;border-bottom:1px solid var(--rule);background:var(--sunken)}
+.tk-group{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px 12px;border:1px solid var(--rule);border-radius:var(--radius-12);background:var(--surface)}
+.tk-group:has([aria-pressed=true]){border-color:var(--brand-stroke)}
+.tk-gname{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tk-prop{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px 0 9px;border:1px solid var(--rule);border-radius:var(--radius-full);background:var(--surface);
+  font:500 13px/1 var(--sans);color:var(--ink-2);cursor:pointer;white-space:nowrap;
+  transition:background-color var(--duration-base) var(--ease),border-color var(--duration-base) var(--ease),color var(--duration-base) var(--ease)}
+.tk-prop:hover{border-color:var(--brand-stroke);color:var(--ink)}
+.tk-prop[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tk-prop:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tk-sw{width:14px;height:14px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(16,24,40,.18)}
+.tk-prop[aria-pressed=true] .tk-sw{box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.tk-gl{display:grid;place-items:center;width:14px;height:14px}
+.tk-gl svg{width:14px;height:14px}
+.tk-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.tk-stage{position:relative;display:flex;flex-direction:column;gap:var(--space-12);min-width:0;padding:var(--space-16) var(--space-24) var(--space-24);border-right:1px solid var(--rule);
+  background:radial-gradient(circle,#d9dde3 1px,transparent 1.2px) 0 0/16px 16px,var(--sunken)}
+.tk-stage-head{display:flex;justify-content:space-between;align-items:center;gap:var(--space-12)}
+.tk-eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.tk-zoom{font:500 11px/1 var(--mono);color:var(--ink-3);padding:4px 7px;border:1px solid var(--rule);border-radius:var(--radius-full);background:var(--surface)}
+.tk-canvas{flex:1;display:grid;place-items:center;min-height:190px}
+.tk-zoomer{zoom:2}
+.tk-bw{position:relative;display:inline-block}
+.tk-btn{display:inline-flex;align-items:center;gap:8px;font:600 14px/20px 'Open Sans',var(--sans);text-transform:uppercase;letter-spacing:0;white-space:nowrap;
+  color:#fff;background:#0070B7;border:1px solid #0070B7;border-radius:3px;padding:9px 24px;min-height:40px;
+  transition:background-color var(--duration-slow) var(--ease),border-color var(--duration-slow) var(--ease),color var(--duration-slow) var(--ease)}
+.tk-btn[data-state=hover]{background:#233E66;border-color:#233E66}
+.tk-btn[data-state=disabled]{background:#E9EBEF;border-color:#E9EBEF;color:#7B8BA3}
+.tk-ico{display:none;width:16px;height:16px;flex:none}
+.tk-bw[data-ov=gap] .tk-ico{display:block}
+.tk-lbl{position:relative}
+.ov{position:absolute;display:none;pointer-events:none;font:600 6.5px/1 var(--mono);font-style:normal;color:#c11574}
+.ov b{position:absolute;white-space:nowrap;font-weight:600;background:#fff;border:.5px solid #f3c4dc;border-radius:2px;padding:1.5px 2.5px}
+.tk-bw[data-ov=fill] .ov-fill,.tk-bw[data-ov=label] .ov-label,.tk-bw[data-ov=h] .ov-h,.tk-bw[data-ov=pad] .ov-pad,
+.tk-bw[data-ov=gap] .ov-gap,.tk-bw[data-ov=r] .ov-r,.tk-bw[data-ov=border] .ov-border{display:block}
+.ov-fill{inset:-3px;border:1px dashed #c11574;border-radius:5px}
+.ov-fill b{top:-12px;left:50%;transform:translateX(-50%)}
+.ov-label{inset:-2px -3px;border:1px dashed #c11574;border-radius:1px}
+.ov-label b{top:-14px;left:50%;transform:translateX(-50%)}
+.ov-h{top:0;bottom:0;right:-10px;width:5px;border:solid #c11574;border-width:1px 1px 1px 0}
+.ov-h b{left:9px;top:50%;transform:translateY(-50%)}
+.ov-pad{top:0;bottom:0;width:24px;background:repeating-linear-gradient(135deg,rgba(193,21,116,.30) 0 1.5px,rgba(193,21,116,.08) 1.5px 4px);border-radius:3px 0 0 3px}
+.ov-pad.l{left:0}.ov-pad.r{right:0;border-radius:0 3px 3px 0}
+.ov-pad b{top:-12px;left:50%;transform:translateX(-50%)}
+.ov-gap{top:6px;bottom:6px;left:41px;width:8px;background:rgba(193,21,116,.3)}
+.ov-gap b{top:-18px;left:50%;transform:translateX(-50%)}
+.ov-r{top:-4px;left:-4px;width:12px;height:12px;border:1px solid #c11574;border-radius:50%}
+.ov-r b{top:-12px;left:-6px}
+.ov-border{inset:0;border:1px solid #c11574;border-radius:3px;box-shadow:0 0 0 2px rgba(193,21,116,.18)}
+.ov-border b{top:-12px;left:50%;transform:translateX(-50%)}
+.tk-meta{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-3);text-align:center}
+.tk-meta strong{color:var(--ink-2);font-weight:600}
+
+.tk-trace{display:flex;flex-direction:column;gap:var(--space-12);min-width:0;padding:var(--space-16) var(--space-24) var(--space-24)}
+.tk-chain{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tk-row{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px;min-height:40px;padding:6px 10px;border-radius:var(--radius-8)}
+.tk-tier{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tk-row code{font:500 13px/1.35 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.tk-row.sem{background:var(--brand-wash)}
+.tk-row.sem .tk-tier{color:var(--brand)}
+.tk-row.sem.skip{background:repeating-linear-gradient(135deg,var(--sunken) 0 6px,#fff 6px 12px);outline:1px dashed var(--brand-stroke);outline-offset:-1px}
+.tk-row.sem.skip code{font:500 12.5px/1.4 var(--sans);color:var(--ink-3)}
+.tk-row.val{background:var(--ink);color:#fff}
+.tk-row.val .tk-tier{color:#98a2b3}
+.tk-vv{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}
+.tk-vv i{flex:none;width:18px;height:18px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.tk-vv code{color:#fff;font-weight:600}
+.tk-pill[hidden]{display:none}
+.tk-pill{display:inline-flex;align-items:center;font:600 11px/1 var(--mono);color:#a6f4c5;background:rgba(18,183,106,.16);border-radius:var(--radius-full);padding:4px 8px}
+.tk-note{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+@keyframes tkflash{0%{box-shadow:0 0 0 2px rgba(14,110,140,.55)}100%{box-shadow:0 0 0 2px rgba(14,110,140,0)}}
+.tk-chain.flash .tk-row{animation:tkflash .9s var(--ease-out)}
+.tk-ctx-h{margin-top:var(--space-4);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.tk-panel{min-height:150px}
+.tk-ramp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));border-radius:6px;overflow:hidden;margin-bottom:10px}
+.tk-ramp i{display:grid;place-items:end center;height:30px;padding-bottom:4px;background:var(--c);font:600 9px/1 var(--mono);font-style:normal;color:#102D4D}
+.tk-ramp i:nth-child(n+7){color:#fff}
+.tk-ramp i.on{box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #0b1f38;font-weight:800}
+.tk-sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tk-sws div{display:flex;flex-direction:column;gap:5px;padding:7px;border:1px solid var(--rule);border-radius:var(--radius-8);font:500 11px/1.3 var(--mono);color:var(--ink-3)}
+.tk-sws div i{height:20px;border-radius:4px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(16,24,40,.14)}
+.tk-sws div b{font-weight:600;color:var(--ink-2)}
+.tk-sws .on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.tk-sws .on b{color:var(--ink)}
+.tk-bars{display:grid;gap:5px}
+.tk-bars div{display:grid;grid-template-columns:76px 1fr 36px;align-items:center;gap:8px;font:500 11px/1 var(--mono);color:var(--ink-3)}
+.tk-bars b{display:block;height:8px;width:var(--w);border-radius:2px;background:var(--brand-mid)}
+.tk-bars .on{color:var(--ink);font-weight:700}
+.tk-bars .on b{background:var(--brand)}
+.tk-bars span:last-child{text-align:right}
+.tk-scale{display:grid;gap:2px}
+.tk-scale div{display:flex;justify-content:space-between;gap:8px;font:500 12px/1.3 var(--mono);color:var(--ink-3);padding:4px 8px;border-radius:4px}
+.tk-scale .on{background:var(--brand-wash);color:var(--ink);font-weight:700}
+.tk-shapes{display:flex;gap:var(--space-24);align-items:flex-end;padding-top:8px}
+.tk-shapes figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font:500 11px/1.35 var(--mono);color:var(--ink-3);text-align:center}
+.tk-shapes figure i{display:block;width:56px;height:32px;background:var(--brand-wash);border:1px solid var(--brand-stroke)}
+.tk-shapes .on i{border:2px solid var(--brand)}
+.tk-shapes .on{color:var(--ink);font-weight:700}
+.tk-shapes figure.line i{height:0;border:0;border-top:1px solid var(--ink-2);margin:16px 0 15px;background:none}
+.tk-shapes figure.line.on i{border-top:1px solid var(--brand);box-shadow:0 0 0 3px var(--brand-wash)}
 .tok-cap{margin-top:var(--space-24);text-align:center;max-width:none}
-.tok-rows li.chain{grid-template-columns:16px minmax(0,1fr);row-gap:1px}
-.tok-rows li.chain.noswatch{grid-template-columns:minmax(0,1fr)}
-.tok-rows li.chain em{grid-column:-2/-1;font:500 11.5px/1.35 var(--mono);font-style:normal;color:var(--brand)}
-.tok-rows-sep{padding-top:var(--space-12);border-top:1px solid var(--rule)}
 .tok-cap a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
-@media(max-width:1100px){
-  .tok-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tok-cols::before,.tok-col::before{display:none}
-  .tok-cols{padding-top:0;row-gap:var(--space-36)}
+@media(max-width:900px){
+  .tk-main{grid-template-columns:1fr}
+  .tk-stage{border-right:0;border-bottom:1px solid var(--rule)}
+  .tk-canvas{min-height:120px}
 }
-@media(max-width:600px){.tok-cols{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .tk-props{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:12px}
+  .tk-group{gap:6px;padding:8px 10px 10px}
+  .tk-group:nth-child(-n+2){grid-column:1/-1}
+  .tk-prop{height:30px;font-size:12.5px;padding:0 10px 0 8px}
+  .tk-zoomer{zoom:1.3}
+  .tk-zoom{display:none}
+  .tk-canvas{min-height:96px}
+  .tk-stage,.tk-trace{padding:12px}
+  .tk-meta{font-size:12px}
+  .tk-row{grid-template-columns:82px minmax(0,1fr);gap:8px;min-height:36px}
+  .tk-tier{letter-spacing:.04em}
+  .tk-row code{font-size:12px}
+  .tk-sws{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.tk-btn,.tk-prop{transition:none}.tk-chain.flash .tk-row{animation:none}}
 
 /* ---------- Site header: shared with the portfolio home page, themed per case study ---------- */
 .nav{background:var(--band);border-bottom:1px solid rgba(241,238,230,.12);box-shadow:none;
@@ -1094,7 +1161,7 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
     <h1 class="display-1 reveal" style="--i:1">Migrating FINRA's design system<br class="br-wide"> <em class="accent">from Adobe XD to Figma.</em></h1>
     <p class="body-large reveal" style="--i:2">With an <em class="accent">unfunded, volunteer</em> team, we moved FINRA UI from Adobe XD to <em class="accent">Figma</em>, rebuilt it as a token-based atomic system, and documented it on a live guidebook site.</p>
     <div class="actions reveal" style="--i:3">
-      <a class="btn btn-primary" href="#nutshell">Read the 30-second version</a>
+      <a class="btn btn-primary" href="#nutshell">Read the 60-second version</a>
       <a class="btn btn-secondary" href="#tokens">See the token architecture</a>
     </div>
     <dl class="meta reveal" style="--i:4">
@@ -1123,7 +1190,7 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
   <div class="wrap">
     <div class="sec-head">
       <span class="overline reveal">In a nutshell</span>
-      <h2 class="heading-1 reveal" style="--i:1">The 30-second version</h2>
+      <h2 class="heading-1 reveal" style="--i:1">The 60-second version</h2>
       <p class="body-large measure reveal" style="--i:2">For recruiters, hiring managers, design and product leaders, and anyone reading between meetings.</p>
     </div>
     <div class="grid g5">
@@ -1218,90 +1285,57 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
     <div class="sec-head">
       <span class="overline reveal">03. Token architecture</span>
       <h2 class="heading-1 reveal" style="--i:1">How one button is built from tokens</h2>
-      <p class="body-large measure reveal" style="--i:2">Every FINRA UI component resolves to the same foundations. Here's the primary button from the live site, traced back to its tokens.</p>
+      <p class="body-large measure reveal" style="--i:2">Every FINRA UI component resolves to the same foundations. Semantic tokens name the job, not the colour, so a value can change without renaming anything that uses it. Here's the primary button from the live site, traced back to its tokens.</p>
     </div>
-    <div class="tok reveal">
-      <div class="tok-legend" aria-hidden="true"><span>Component tokens</span><i>→</i><span>Semantic tokens</span><i>→</i><span>Primitives</span></div>
-      <div class="tok-top">
-        <span class="tok-btn" aria-hidden="true">Approve application</span>
-        <span class="tok-meta">Primary button · 40px · the only supported size</span>
+    <div class="tk reveal" id="tk">
+      <div class="tk-props" role="group" aria-label="Pick a button property to trace">
+        <div class="tk-group"><span class="tk-gname">Color</span><div class="tk-chips">
+          <button type="button" class="tk-prop" data-k="bg" aria-pressed="true"><i class="tk-sw" style="--c:#0070B7"></i>Fill</button>
+          <button type="button" class="tk-prop" data-k="bgh" aria-pressed="false"><i class="tk-sw" style="--c:#233E66"></i>Hover fill</button>
+          <button type="button" class="tk-prop" data-k="txt" aria-pressed="false"><i class="tk-sw" style="--c:#FFFFFF"></i>Text</button>
+          <button type="button" class="tk-prop" data-k="dis" aria-pressed="false"><i class="tk-sw" style="--c:#E9EBEF"></i>Disabled fill</button>
+        </div></div>
+        <div class="tk-group"><span class="tk-gname">Spacing</span><div class="tk-chips">
+          <button type="button" class="tk-prop" data-k="h" aria-pressed="false"><i class="tk-gl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v12M5 2h6M5 14h6"/></svg></i>Height</button>
+          <button type="button" class="tk-prop" data-k="pad" aria-pressed="false"><i class="tk-gl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 4v8M14 4v8M5 8h6"/></svg></i>Padding</button>
+          <button type="button" class="tk-prop" data-k="gap" aria-pressed="false"><i class="tk-gl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1.5" y="5" width="5" height="6" rx="1"/><rect x="9.5" y="5" width="5" height="6" rx="1"/></svg></i>Icon gap</button>
+        </div></div>
+        <div class="tk-group"><span class="tk-gname">Type</span><div class="tk-chips">
+          <button type="button" class="tk-prop" data-k="font" aria-pressed="false"><i class="tk-gl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l4-10 4 10M4.6 9.5h4.8"/></svg></i>Font</button>
+        </div></div>
+        <div class="tk-group"><span class="tk-gname">Shape</span><div class="tk-chips">
+          <button type="button" class="tk-prop" data-k="rad" aria-pressed="false"><i class="tk-gl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 14V7a5 5 0 0 1 5-5h7"/></svg></i>Radius</button>
+          <button type="button" class="tk-prop" data-k="bw" aria-pressed="false"><i class="tk-gl"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="12" height="8" rx="1"/></svg></i>Border</button>
+        </div></div>
       </div>
-      <div class="tok-stem" aria-hidden="true"></div>
-      <div class="tok-cols">
-        <div class="tok-col">
-          <span class="tok-name">Color</span>
-          <div class="tok-card sem">
-            <span class="tok-tag">Button → semantic</span>
-            <ul class="tok-rows">
-              <li class="chain"><i class="tok-sw" style="--c:#0070B7"></i><code>button.primary.bg</code><em>→ color.action</em></li>
-              <li class="chain"><i class="tok-sw" style="--c:#233E66"></i><code>button.primary.bg-hover</code><em>→ color.action-hover</em></li>
-              <li class="chain"><i class="tok-sw" style="--c:#FFFFFF"></i><code>button.primary.text</code><em>→ color.on-action</em></li>
-              <li class="chain"><i class="tok-sw" style="--c:#E9EBEF"></i><code>button.disabled.bg</code><em>→ color.disabled-surface</em></li>
-            </ul>
-          </div>
-          <div class="tok-card prim">
-            <span class="tok-tag">Primitives · FINRA palette</span>
-            <div class="tok-ramp" aria-label="Blue 10 to Blue 100, with Blue 70 marked"><i style="--c:#e5f2fa">10</i><i style="--c:#cce6f6">20</i><i style="--c:#a0dbff">30</i><i style="--c:#82cfff">40</i><i style="--c:#66bfe3">50</i><i style="--c:#339bda">60</i><i class="on" style="--c:#0070b7">70</i><i style="--c:#00619c">80</i><i style="--c:#005182">90</i><i style="--c:#013f65">100</i></div>
-            <ul class="tok-rows">
-              <li><i class="tok-sw" style="--c:#0070B7"></i><code>Blue 70</code><span>#0070B7</span></li>
-              <li><i class="tok-sw" style="--c:#233E66"></i><code>Slate 70</code><span>#233E66</span></li>
-              <li><i class="tok-sw" style="--c:#E9EBEF"></i><code>Slate 20</code><span>#E9EBEF</span></li>
-              <li><i class="tok-sw" style="--c:#FFFFFF"></i><code>Gray 10</code><span>#FFFFFF</span></li>
-            </ul>
-            <span class="tok-note">8 families × 10 steps, named as in the Figma library. White on Blue 70: 5.25:1, AA.</span>
-          </div>
-        </div>
-        <div class="tok-col">
-          <span class="tok-name">Spacing</span>
-          <div class="tok-card sem">
-            <span class="tok-tag">Button → semantic</span>
-            <ul class="tok-rows">
-              <li class="chain noswatch"><code>button.height</code><em>→ control-height</em></li>
-              <li class="chain noswatch"><code>button.padding-inline</code><em>→ space-600</em></li>
-              <li class="chain noswatch"><code>button.gap</code><em>→ space-200</em></li>
-            </ul>
-          </div>
-          <div class="tok-card prim">
-            <span class="tok-tag">Primitives · 4px scale</span>
-            <div class="tok-bars"><div><span>space-100</span><b style="--w:10%"></b><span>4px</span></div><div class=on><span>space-200</span><b style="--w:20%"></b><span>8px</span></div><div><span>space-300</span><b style="--w:30%"></b><span>12px</span></div><div><span>space-400</span><b style="--w:40%"></b><span>16px</span></div><div><span>space-500</span><b style="--w:50%"></b><span>20px</span></div><div class=on><span>space-600</span><b style="--w:60%"></b><span>24px</span></div><div><span>space-800</span><b style="--w:80%"></b><span>32px</span></div><div class=on><span>space-1000</span><b style="--w:100%"></b><span>40px</span></div></div>
-            <span class="tok-note">There's no vertical-padding token. The height is fixed at 40px and the label is centred.</span>
-          </div>
-        </div>
-        <div class="tok-col">
-          <span class="tok-name">Typography</span>
-          <div class="tok-card sem">
-            <span class="tok-tag">Button → text style</span>
-            <ul class="tok-rows"><li class="chain noswatch"><code>button.font</code><em>→ type.button</em></li></ul>
-            <div class="tok-type">Approve</div>
-            <ul class="tok-rows">
-              <li class="noswatch"><code>font</code><span>Open Sans</span></li>
-              <li class="noswatch"><code>weight</code><span>600</span></li>
-              <li class="noswatch"><code>size/line</code><span>14/20</span></li>
-              <li class="noswatch"><code>case</code><span>Upper</span></li>
-            </ul>
-          </div>
-          <div class="tok-card prim">
-            <span class="tok-tag">Primitives · type scale</span>
-            <div class="tok-scale"><div><span>Heading 1</span><span>32/40</span></div><div><span>Heading 2</span><span>24/32</span></div><div><span>Heading 3</span><span>18/28</span></div><div><span>Paragraph</span><span>16/26</span></div><div class=on><span>Button</span><span>14/20</span></div><div><span>Table label</span><span>12/16</span></div></div>
-          </div>
-        </div>
-        <div class="tok-col">
-          <span class="tok-name">Shape</span>
-          <div class="tok-card sem">
-            <span class="tok-tag">Button → semantic</span>
-            <ul class="tok-rows">
-              <li class="chain noswatch"><code>button.radius</code><em>→ radius-control</em></li>
-              <li class="chain noswatch"><code>button.border-width</code><em>→ border-width</em></li>
-            </ul>
-          </div>
-          <div class="tok-card prim">
-            <span class="tok-tag">Primitives · shape</span>
-            <div class="tok-shapes">
-              <figure class="on"><b style="border-radius:3px"></b><figcaption>radius-100<br>3px<br>controls, cards</figcaption></figure>
-              <figure><b style="border-radius:999px"></b><figcaption>radius-full<br>999px<br>chips</figcaption></figure>
+      <div class="tk-main">
+        <div class="tk-stage">
+          <div class="tk-stage-head"><span class="tk-eyebrow">Primary button</span><span class="tk-zoom">2×</span></div>
+          <div class="tk-canvas">
+            <div class="tk-zoomer">
+              <div class="tk-bw" id="tk-bw" data-ov="fill">
+                <span class="tk-btn" id="tk-btn" data-state="default" aria-hidden="true"><svg class="tk-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg><span class="tk-lbl">Approve application<i class="ov ov-label"><b>14/20</b></i></span></span>
+                <i class="ov ov-fill"><b id="tk-fill-lbl">Blue 70</b></i>
+                <i class="ov ov-h"><b>40px</b></i>
+                <i class="ov ov-pad l"><b>24</b></i><i class="ov ov-pad r"><b>24</b></i>
+                <i class="ov ov-gap"><b>8</b></i>
+                <i class="ov ov-r"><b>3px</b></i>
+                <i class="ov ov-border"><b>1px</b></i>
+              </div>
             </div>
-            <ul class="tok-rows tok-rows-sep"><li class="noswatch"><code>border-100</code><span>1px</span></li></ul>
           </div>
+          <p class="tk-meta"><strong>40px · one size for every button.</strong> The small size only ever appeared in alerts, so it became a dedicated Alert button.</p>
+        </div>
+        <div class="tk-trace" aria-live="polite">
+          <ol class="tk-chain" id="tk-chain">
+            <li class="tk-row"><span class="tk-tier">Component</span><code id="tk-c">button.primary.bg-default</code></li>
+            <li class="tk-row sem" id="tk-sn"><span class="tk-tier">Semantic</span><code id="tk-s">color.action-default</code></li>
+            <li class="tk-row"><span class="tk-tier">Primitive</span><code id="tk-p">Blue 70</code></li>
+            <li class="tk-row val"><span class="tk-tier">Value</span><span class="tk-vv"><span id="tk-v"></span><span class="tk-pill" id="tk-pill" hidden></span></span></li>
+          </ol>
+          <p class="tk-note" id="tk-note"></p>
+          <span class="tk-ctx-h" id="tk-scale-h">Primitive scale</span>
+          <div class="tk-panel" id="tk-scale"></div>
         </div>
       </div>
     </div>
@@ -2079,6 +2113,83 @@ if (links.length && 'IntersectionObserver' in window){
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
   var wide = window.matchMedia('(min-width: 721px)');
   (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function (m) { if (m.matches) set(false); });
+})();
+</script>
+<script>
+/* Token architecture: pick a property, see it on the button and traced to its value. */
+(function () {
+  var root = document.getElementById('tk'); if (!root) return;
+  var C = { 'Blue 70': '#0070B7', 'Slate 70': '#233E66', 'Slate 20': '#E9EBEF', 'Gray 10': '#FFFFFF' };
+  var T = {
+    bg:   { st: 'default',  ov: 'fill',   c: 'button.primary.bg-default', s: 'color.action-default',   p: 'Blue 70',    sc: 'color', on: '#FFFFFF',
+            n: 'The blue every primary action uses. Change Blue 70 once and every button, tab, checkbox and focus ring that uses it follows.' },
+    bgh:  { st: 'hover',    ov: 'fill',   c: 'button.primary.bg-hover',   s: 'color.action-hover',     p: 'Slate 70',   sc: 'color', on: '#FFFFFF',
+            n: 'Hover darkens to Slate 70. The state is a suffix on the name, so default and hover sit side by side.' },
+    txt:  { st: 'default',  ov: 'label',  c: 'button.primary.text',       s: 'color.on-action',        p: 'Gray 10',    sc: 'color', on: '#0070B7',
+            n: '“On-action” means text that sits on an action colour. The label stays white on default and hover, so one token covers both.' },
+    dis:  { st: 'disabled', ov: 'fill',   c: 'button.disabled.bg',        s: 'color.disabled-surface', p: 'Slate 20',   sc: 'color',
+            n: 'Disabled buttons switch to the neutral Slate 20 surface.' },
+    h:    { st: 'default',  ov: 'h',      c: 'button.height',             s: 'control-height',         p: 'space-1000', v: '40px', sc: 'space',
+            n: 'There’s no vertical-padding token. The height is fixed at 40px and the label is centred.' },
+    pad:  { st: 'default',  ov: 'pad',    c: 'button.padding-inline',     s: null,                     p: 'space-600',  v: '24px', sc: 'space',
+            n: 'Side padding points straight at the 4px spacing scale. There’s no semantic spacing token in between.' },
+    gap:  { st: 'default',  ov: 'gap',    c: 'button.gap',                s: null,                     p: 'space-200',  v: '8px',  sc: 'space',
+            n: 'The space between an icon and the label, taken straight from the 4px scale.' },
+    font: { st: 'default',  ov: 'label',  c: 'button.font',               s: 'type.button',            p: 'Button',     v: 'Open Sans 600 · 14/20 · upper', sc: 'type',
+            n: 'The button label is its own text style in the type scale, so every button sets text the same way.' },
+    rad:  { st: 'default',  ov: 'r',      c: 'button.radius',             s: 'radius-control',         p: 'radius-100', v: '3px',  sc: 'shape',
+            n: 'One small radius shared by controls and cards. Only chips are fully rounded.' },
+    bw:   { st: 'default',  ov: 'border', c: 'button.border-width',       s: 'border-width',           p: 'border-100', v: '1px',  sc: 'shape',
+            n: 'Every button variant takes the same 1px border from the border scale.' }
+  };
+  var RAMP = ['#e5f2fa','#cce6f6','#a0dbff','#82cfff','#66bfe3','#339bda','#0070b7','#00619c','#005182','#013f65'];
+  var SPACE = [['space-100',4],['space-200',8],['space-300',12],['space-400',16],['space-500',20],['space-600',24],['space-800',32],['space-1000',40]];
+  var TYPE = [['Heading 1','32/40'],['Heading 2','24/32'],['Heading 3','18/28'],['Paragraph','16/26'],['Button','14/20'],['Table label','12/16']];
+  function $(id) { return document.getElementById(id); }
+  function lum(h) { h = h.replace('#',''); return [0,2,4].map(function (i) { var c = parseInt(h.substr(i,2),16)/255; return c <= .03928 ? c/12.92 : Math.pow((c+.055)/1.055, 2.4); })
+    .reduce(function (a, c, i) { return a + c * [.2126,.7152,.0722][i]; }, 0); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+  function scale(t) {
+    if (t.sc === 'color') {
+      return (t.p === 'Blue 70' ? '<div class="tk-ramp">' + RAMP.map(function (c, i) { return '<i' + (i === 6 ? ' class="on"' : '') + ' style="--c:' + c + '">' + (i+1)*10 + '</i>'; }).join('') + '</div>' : '') +
+        '<div class="tk-sws">' + Object.keys(C).map(function (k) { return '<div' + (k === t.p ? ' class="on"' : '') + '><i style="--c:' + C[k] + '"></i><b>' + k + '</b>' + C[k] + '</div>'; }).join('') + '</div>';
+    }
+    if (t.sc === 'space') return '<div class="tk-bars">' + SPACE.map(function (s) { return '<div' + (s[0] === t.p ? ' class="on"' : '') + '><span>' + s[0] + '</span><b style="--w:' + s[1]*2.5 + '%"></b><span>' + s[1] + 'px</span></div>'; }).join('') + '</div>';
+    if (t.sc === 'type') return '<div class="tk-scale">' + TYPE.map(function (s) { return '<div' + (s[0] === t.p ? ' class="on"' : '') + '><span>' + s[0] + '</span><span>' + s[1] + '</span></div>'; }).join('') + '</div>';
+    return '<div class="tk-shapes">' +
+      '<figure' + (t.p === 'radius-100' ? ' class="on"' : '') + '><i style="border-radius:3px"></i>radius-100<br>3px · controls, cards</figure>' +
+      '<figure><i style="border-radius:999px"></i>radius-full<br>999px · chips</figure>' +
+      '<figure class="line' + (t.p === 'border-100' ? ' on' : '') + '"><i></i>border-100<br>1px</figure></div>';
+  }
+  var chain = $('tk-chain'), first = true;
+  function pick(k) {
+    var t = T[k]; if (!t) return;
+    root.querySelectorAll('.tk-prop').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === k)); });
+    $('tk-btn').dataset.state = t.st; $('tk-bw').dataset.ov = t.ov; $('tk-fill-lbl').textContent = t.p;
+    $('tk-c').textContent = t.c; $('tk-p').textContent = t.p;
+    var sn = $('tk-sn');
+    if (t.s) { sn.classList.remove('skip'); $('tk-s').textContent = t.s; }
+    else { sn.classList.add('skip'); $('tk-s').textContent = 'None. Points straight at the scale.'; }
+    var hex = C[t.p];
+    $('tk-v').innerHTML = (hex ? '<i style="--c:' + hex + '"></i>' : '') + '<code>' + (hex || t.v) + '</code>';
+    var pill = $('tk-pill');
+    if (t.on) { var bg = k === 'txt' ? t.on : hex, fg = k === 'txt' ? hex : t.on, r = ratio(fg, bg);
+      pill.hidden = false; pill.textContent = r.toFixed(2) + ':1 · ' + (r >= 7 ? 'AAA' : 'AA'); pill.title = 'White on ' + (k === 'txt' ? 'Blue 70' : t.p); }
+    else pill.hidden = true;
+    $('tk-note').textContent = t.n;
+    $('tk-scale').innerHTML = scale(t);
+    if (!first) { chain.classList.remove('flash'); void chain.offsetWidth; chain.classList.add('flash'); }
+    first = false;
+  }
+  var props = Array.prototype.slice.call(root.querySelectorAll('.tk-prop'));
+  props.forEach(function (b, i) {
+    b.addEventListener('click', function () { pick(b.dataset.k); });
+    b.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return; e.preventDefault(); var n = props[(i + d + props.length) % props.length]; n.focus(); pick(n.dataset.k);
+    });
+  });
+  pick('bg');
 })();
 </script>
 </body>
