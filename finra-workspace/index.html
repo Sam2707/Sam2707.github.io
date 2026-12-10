@@ -645,6 +645,73 @@ section{padding-block:var(--section-y);position:relative}
   .slide-split{grid-template-columns:1fr;gap:var(--space-24)}
 }
 
+/* Task details: page breakdown. A minimap of the whole worksheet on the left;
+   on the right a lens that pans and zooms to the chosen part, a reading-order
+   track (Orient, Who, Risk, Evidence, Decide) and what the part is for. */
+.anat{display:grid;grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:var(--space-40,40px);
+  padding:var(--space-24);align-items:start}
+.slide-art .anat-map,.anat-map{border:0;border-radius:var(--radius-8);background:#fff;aspect-ratio:auto;
+  outline:1px solid var(--brand-mid);box-shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px -12px rgba(16,24,40,.18)}
+.anat-map img{width:100%;height:auto;background:#fff}
+.anat-z{position:absolute;padding:0;border:0;border-radius:3px;background:transparent;cursor:pointer;
+  transition:box-shadow .45s var(--ease,ease),background .2s}
+.anat-z i{position:absolute;top:50%;left:50%;translate:-50% -50%;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;font:700 10px/1 var(--sans);font-style:normal;
+  background:#fff;color:var(--brand);box-shadow:0 0 0 1px var(--brand-mid),0 1px 3px rgba(16,24,40,.18);
+  transition:background .2s,color .2s,transform .2s}
+.anat-z:hover{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+.anat-z:hover i{transform:scale(1.12)}
+.anat-z:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.anat-z.on{box-shadow:0 0 0 2px var(--brand),0 0 0 9999px rgba(16,24,40,.38);z-index:1}
+.anat-z.on i{background:var(--brand);color:#fff;box-shadow:0 0 0 2px #fff}
+
+.anat-main{display:flex;flex-direction:column;gap:var(--space-16);min-width:0}
+.anat-track{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:4px;row-gap:6px}
+.anat-step{height:30px;border:0;border-radius:var(--radius-full);cursor:pointer;
+  background:var(--brand-wash);color:var(--ink-3);font:600 12px/1 var(--sans);letter-spacing:.02em;
+  transition:background .2s,color .2s}
+.anat-step:hover{background:var(--brand-mid);color:var(--ink)}
+.anat-step[aria-pressed="true"]{background:var(--brand);color:#fff}
+.anat-step:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.anat-ph{grid-row:2;text-align:center;font:700 10.5px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-3);padding-top:6px;border-top:1px solid var(--line,#eaecf0);transition:color .2s,border-color .2s}
+.anat-ph.on{color:var(--brand);border-top-color:var(--brand)}
+
+.anat-view{position:relative;aspect-ratio:16/8.5;border-radius:var(--radius-12);overflow:hidden;
+  background:#f6f7f9;outline:1px solid var(--brand-mid)}
+.anat-big{position:absolute;left:0;top:0;width:2400px;max-width:none;height:auto;transform-origin:0 0;
+  transition:transform .7s cubic-bezier(.65,0,.35,1)}
+.anat-ring{position:absolute;left:0;top:0;border-radius:6px;pointer-events:none;
+  box-shadow:0 0 0 2px var(--brand),0 0 0 9999px rgba(246,247,249,.72);
+  transition:all .7s cubic-bezier(.65,0,.35,1)}
+
+.anat-info{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-24)}
+.anat-txt{display:flex;flex-direction:column;gap:4px;min-height:84px}
+.anat-k{font:700 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.anat-h{font-size:20px;line-height:1.3;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+#final-details .anat-txt p.anat-d{font-size:15px;line-height:1.55;color:var(--ink-2);max-width:56ch}
+.anat-txt.swap{animation:anat-in .45s var(--ease,ease)}
+@keyframes anat-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.anat-nav{display:flex;gap:var(--space-8);flex:none}
+.anat-arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--brand-mid);background:#fff;color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+.anat-arrow:hover{background:var(--brand-wash);border-color:var(--brand)}
+.anat-arrow:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.anat-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.anat-full{display:none}
+@media(max-width:900px){
+  .anat{grid-template-columns:1fr;gap:var(--space-16)}
+  .anat-map{display:none}
+  .anat-ph{display:none}
+  .anat-view{aspect-ratio:4/3}
+  .anat-info{position:relative;display:block}
+  .anat-nav{position:absolute;top:0;right:0}
+  .anat-k,.anat-h{padding-right:96px}
+  .anat-full{display:inline-flex;align-self:flex-start;border:0;background:none;padding:0;cursor:pointer;
+    font:600 14px/1.4 var(--sans);color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+}
+@media(prefers-reduced-motion:reduce){.anat-big,.anat-ring,.anat-z,.anat-step{transition:none}.anat-txt.swap{animation:none}}
+
 /* ---------- Session timeouts ---------- */
 /* The callouts here carry a sentence rather than a list. */
 .callout p{color:#fff;line-height:1.55}
@@ -1630,37 +1697,62 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
     </div>
     <div class="stages reveal" data-stages>
       <div class="stage-tabs" role="tablist" aria-label="Task details designs">
-        <button type="button" role="tab" class="stage-tab" id="td-tab-1" aria-controls="td-panel-1" aria-selected="true"><span>1</span><b>Profile &amp; risk</b></button>
+        <button type="button" role="tab" class="stage-tab" id="td-tab-1" aria-controls="td-panel-1" aria-selected="true"><span>1</span><b>Page breakdown</b></button>
         <button type="button" role="tab" class="stage-tab" id="td-tab-2" aria-controls="td-panel-2" aria-selected="false" tabindex="-1"><span>2</span><b>Task workspace</b></button>
         <button type="button" role="tab" class="stage-tab" id="td-tab-3" aria-controls="td-panel-3" aria-selected="false" tabindex="-1"><span>3</span><b>Batch review</b></button>
       </div>
       <div class="stage-panel" role="tabpanel" id="td-panel-1" aria-labelledby="td-tab-1">
         <article class="slide">
             <div class="slide-head">
-              <span class="lbl">Task details page: profile, risk &amp; context</span>
+              <span class="lbl">Task details page: page breakdown</span>
               <h3 class="heading-3">See the person first. Then understand the risk.</h3>
             </div>
-            <div class="slide-split">
-              <div class="slide-copy">
-                <ul>
-                  <li>Key details came first.</li>
-                  <li>Disclosures were grouped clearly.</li>
-                  <li>Risk signals stood out.</li>
-                  <li>Context stayed visible.</li>
-                </ul>
-                <div class="callout"><b>Core outcome</b>
-                  <ul><li>Faster, more confident reviews.</li></ul>
+            <div class="anat" data-anat>
+              <figure class="shot anat-map" data-slot="Task details · Page breakdown"
+                data-full="case-study%20sections/10-final-experience/On%20click%20expand/IRW_Task%20Details%20page.webp" data-tall="1"
+                data-title="Final · Task details · Individual Review Worksheet"
+                data-cap="The full Individual Review Worksheet. Scroll inside the frame to read the whole page.">
+                <img src="case-study%20sections/10-final-experience/On%20click%20expand/IRW_Task%20Details%20page.webp" width="2400" height="4026" loading="lazy" decoding="async"
+                     alt="Individual Review Worksheet, top to bottom: page header; applicant identifiers, address history and firm association beside a disclosures count table and a rail of risk flags, filings and actions; disclosure details tabbed by type; the open task with review and registration status; and other open tasks for the same person.">
+                <button type="button" class="anat-z" data-z="1" style="left:5.9%;top:4.6%;width:92.4%;height:5.0%" aria-label="1. Purpose" data-phase="Orient" data-title="Purpose" data-desc="Title, purpose and Print Worksheet. The page says what it's for before anything else." data-box="5.9,4.6,98.3,9.6"><i>1</i></button>
+                <button type="button" class="anat-z" data-z="2" style="left:5.9%;top:10.6%;width:28.1%;height:32.9%" aria-label="2. Applicant" data-phase="Who" data-title="Applicant" data-desc="Identifiers, address history and firm association. The person comes first, before any risk." data-box="5.9,10.6,34,43.5"><i>2</i></button>
+                <button type="button" class="anat-z" data-z="3" style="left:34%;top:10.6%;width:33.3%;height:32.9%" aria-label="3. Disclosure counts" data-phase="Risk" data-title="Disclosure counts" data-desc="Reportable and non-reportable counts by type show the size of the history at a glance." data-box="34,10.6,67.3,43.5"><i>3</i></button>
+                <button type="button" class="anat-z" data-z="4" style="left:68.2%;top:10.6%;width:30.1%;height:32.9%" aria-label="4. Risk rail" data-phase="Risk" data-title="Risk rail" data-desc="Disqualification, regulatory notes, exams, filings and actions stay in view beside the profile." data-box="68.2,10.6,98.3,43.5"><i>4</i></button>
+                <button type="button" class="anat-z" data-z="5" style="left:5.9%;top:44.6%;width:92.4%;height:12.3%" aria-label="5. Disclosure details" data-phase="Evidence" data-title="Disclosure details" data-desc="Each disclosure, tabbed by type, opens on this page instead of another screen." data-box="5.9,44.6,98.3,56.9"><i>5</i></button>
+                <button type="button" class="anat-z" data-z="6" style="left:5.9%;top:58.1%;width:92.4%;height:30.5%" aria-label="6. Open task" data-phase="Decide" data-title="Open task" data-desc="Review status, registration status, comments and history sit right under the evidence." data-box="5.9,58.1,98.3,88.6"><i>6</i></button>
+                <button type="button" class="anat-z" data-z="7" style="left:5.9%;top:89.6%;width:92.4%;height:6.6%" aria-label="7. Other open tasks" data-phase="Decide" data-title="Other open tasks" data-desc="Other open tasks for the same person, so they can be reviewed together." data-box="5.9,89.6,98.3,96.2"><i>7</i></button>
+              </figure>
+              <div class="anat-main">
+                <div class="anat-track" aria-label="Parts of the page, in reading order">
+                  <button type="button" class="anat-step" data-z="1" aria-label="1. Purpose" aria-pressed="false">01</button>
+                  <button type="button" class="anat-step" data-z="2" aria-label="2. Applicant" aria-pressed="false">02</button>
+                  <button type="button" class="anat-step" data-z="3" aria-label="3. Disclosure counts" aria-pressed="false">03</button>
+                  <button type="button" class="anat-step" data-z="4" aria-label="4. Risk rail" aria-pressed="false">04</button>
+                  <button type="button" class="anat-step" data-z="5" aria-label="5. Disclosure details" aria-pressed="false">05</button>
+                  <button type="button" class="anat-step" data-z="6" aria-label="6. Open task" aria-pressed="false">06</button>
+                  <button type="button" class="anat-step" data-z="7" aria-label="7. Other open tasks" aria-pressed="false">07</button>
+                  <span class="anat-ph" style="grid-column:1" data-ph="Orient">Orient</span>
+                  <span class="anat-ph" style="grid-column:2" data-ph="Who">Who</span>
+                  <span class="anat-ph" style="grid-column:3/5" data-ph="Risk">Risk</span>
+                  <span class="anat-ph" style="grid-column:5" data-ph="Evidence">Evidence</span>
+                  <span class="anat-ph" style="grid-column:6/8" data-ph="Decide">Decide</span>
                 </div>
-              </div>
-              <div class="slide-art">
-                <figure class="shot" data-slot="Task details · Profile, Risk &amp; Context"
-                  data-full="case-study%20sections/10-final-experience/On%20click%20expand/IRW_Task%20Details%20page.webp"
-                  data-tall="1"
-                  data-title="Final · Task details · Profile, Risk &amp; Context"
-                  data-cap="The full Individual Review Worksheet. Scroll inside the frame to read the whole page.">
-                  <img src="case-study%20sections/10-final-experience/1Taskdetails%20fina_art.png"
-                       width="1533" height="1073" loading="lazy" decoding="async"
-                       alt="Individual Review Worksheet: the applicant's identifiers, address history and firm association on the left, a disclosures table in the middle, and rep details, filings and actions in a right-hand rail."></figure>
+                <div class="anat-view" aria-hidden="true">
+                  <img class="anat-big" src="case-study%20sections/10-final-experience/On%20click%20expand/IRW_Task%20Details%20page.webp" width="2400" height="4026" alt="" loading="lazy" decoding="async">
+                  <span class="anat-ring"></span>
+                </div>
+                <div class="anat-info">
+                  <div class="anat-txt" aria-live="polite">
+                    <span class="anat-k"></span>
+                    <h4 class="anat-h"></h4>
+                    <p class="anat-d"></p>
+                  </div>
+                  <div class="anat-nav">
+                    <button type="button" class="anat-arrow" data-dir="-1" aria-label="Previous part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+                    <button type="button" class="anat-arrow" data-dir="1" aria-label="Next part"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+                  </div>
+                </div>
+                <button type="button" class="anat-full">View the full page</button>
               </div>
             </div>
           </article>
@@ -2817,6 +2909,62 @@ if (links.length && 'IntersectionObserver' in window){
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
   var wide = window.matchMedia('(min-width: 721px)');
   (wide.addEventListener ? wide.addEventListener.bind(wide, 'change') : wide.addListener.bind(wide))(function (m) { if (m.matches) set(false); });
+})();
+</script>
+<script>
+/* Task details page breakdown: pick a part (minimap, track, arrows or keys) and
+   the lens pans and zooms to it. */
+(function(){
+  var root=document.querySelector('[data-anat]'); if(!root) return;
+  var zones=[].slice.call(root.querySelectorAll('.anat-z')),
+      steps=[].slice.call(root.querySelectorAll('.anat-step')),
+      phs=[].slice.call(root.querySelectorAll('.anat-ph')),
+      view=root.querySelector('.anat-view'), big=root.querySelector('.anat-big'),
+      ring=root.querySelector('.anat-ring'), txt=root.querySelector('.anat-txt'),
+      IW=2400, IH=4026, cur=0, first=true;
+  function frame(){
+    var z=zones[cur], b=z.dataset.box.split(',').map(Number),
+        W=view.clientWidth, H=view.clientHeight; if(!W) return;
+    var zx=b[0]/100*IW, zy=b[1]/100*IH, zw=(b[2]-b[0])/100*IW, zh=(b[3]-b[1])/100*IH,
+        pad=Math.max(16,W*.05), sc=Math.min((W-2*pad)/zw,(H-2*pad)/zh),
+        tx=W/2-(zx+zw/2)*sc, ty=H/2-(zy+zh/2)*sc;
+    /* Keep the page filling the lens: no empty band past its edges. */
+    function clamp(v,lo){return lo<0?Math.min(0,Math.max(lo,v)):lo/2}
+    tx=clamp(tx,W-IW*sc); ty=clamp(ty,H-IH*sc);
+    big.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')';
+    ring.style.left=tx+zx*sc+'px'; ring.style.top=ty+zy*sc+'px';
+    ring.style.width=zw*sc+'px'; ring.style.height=zh*sc+'px';
+  }
+  function go(n,focus){
+    cur=(n+zones.length)%zones.length;
+    var z=zones[cur];
+    zones.forEach(function(e,i){e.classList.toggle('on',i===cur)});
+    steps.forEach(function(e,i){e.setAttribute('aria-pressed',String(i===cur))});
+    phs.forEach(function(e){e.classList.toggle('on',e.dataset.ph===z.dataset.phase)});
+    root.querySelector('.anat-k').textContent=(cur+1)+' of '+zones.length+' \u00b7 '+z.dataset.phase;
+    root.querySelector('.anat-h').textContent=z.dataset.title;
+    root.querySelector('.anat-d').textContent=z.dataset.desc;
+    if(!first){txt.classList.remove('swap');void txt.offsetWidth;txt.classList.add('swap')}
+    first=false; frame();
+    if(focus) steps[cur].focus();
+  }
+  function stop(e){e.stopPropagation()}
+  zones.forEach(function(z,i){z.addEventListener('click',function(e){stop(e);go(i)})});
+  steps.forEach(function(s,i){
+    s.addEventListener('click',function(e){stop(e);go(i)});
+    s.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(cur+(e.key==='ArrowRight'?1:-1),true)}
+    });
+  });
+  root.querySelectorAll('.anat-arrow').forEach(function(a){
+    a.addEventListener('click',function(e){stop(e);go(cur+Number(a.dataset.dir))});
+  });
+  root.querySelector('.anat-full').addEventListener('click',function(e){
+    stop(e); var x=root.querySelector('.anat-map .expand'); if(x) x.click();
+  });
+  view.addEventListener('click',function(e){stop(e);go(cur+1)});
+  if('ResizeObserver' in window) new ResizeObserver(frame).observe(view);
+  go(0);
 })();
 </script>
 </body>
