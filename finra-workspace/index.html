@@ -112,6 +112,13 @@ section{padding-block:var(--section-y);position:relative}
 .sec-head p{color:var(--ink-2)}
 .sec-head .measure{max-width:none}
 .sec-head .overline+*{margin-top:var(--space-12)}
+/* Research: one large line above the stats; who took part and why goes in a 12px footnote below them. */
+.sec-head p.study-lead{color:var(--ink)}
+.study-note{margin-top:var(--space-40,40px);display:flex;flex-direction:column;gap:6px;
+  font-size:12px;line-height:1.6;color:var(--ink-3)}
+.study-who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;
+  font-weight:400}
+.study-bar{width:1px;height:10px;background:var(--brand-mid)}
 
 /* ---------- Scroll progress ---------- */
 .progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:transparent;pointer-events:none}
@@ -1159,7 +1166,7 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
       <div class="sec-head">
         <h2 class="heading-1 reveal" style="--i:1">Regulators decide who can work in finance, and every decision is audited.</h2>
         <p class="body-large measure reveal" style="--i:2">Before someone can work as, say, a financial advisor, a state regulator reviews their application and approves or rejects it, within 30 days.</p>
-        <p class="body-large measure reveal" style="--i:3">A regulator handles about 30 cases a day. Most are quick sign-offs on cases the system has already checked. The 10–12 that need a full manual review are where the real work is, and <em>renewal season (Q4–Q1) brings about 1.5× the usual volume.</em></p>
+        <p class="body-large measure reveal" style="--i:3">Each day, a regulator gets 10–12 cases that need a full manual review. That's where the real work is, and <em>renewal season (Q4–Q1) brings about 1.5× the usual volume.</em></p>
       </div>
     </div>
     <div class="context-stats">
@@ -1187,7 +1194,7 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
     <div class="sec-head">
       <span class="overline reveal">02. Research &amp; baseline</span>
       <h2 class="heading-1 reveal" style="--i:1">The system documented activity. Regulators needed help making decisions.</h2>
-      <p class="body-large measure reveal" style="--i:2">I observed 12 state regulators from New York, Maryland and Virginia in moderated, task-based sessions: 7 newer regulators and 5 veterans. That mix separated genuine usability problems from shortcuts experts had learned over time. At 45–50 minutes each, a day's 10–12 manual reviews left little time for anything else.</p>
+      <p class="body-large measure study-lead reveal" style="--i:2">I observed 12 state regulators in moderated, task-based sessions.</p>
     </div>
     <div class="grid g4">
       <div class="stat stat-center tilt reveal" data-tilt><div class="v">45–<span data-count="50">50</span> <small>min</small></div><div class="k">per manual review</div></div>
@@ -1195,6 +1202,7 @@ footer.cs-foot .cs-foot-main p{max-width:var(--measure);margin:0;font-size:18px;
       <div class="stat stat-center tilt reveal" data-tilt style="--i:2"><div class="v">~<span data-count="18">18</span><small>%</small></div><div class="k">decision error rate</div></div>
       <div class="stat stat-center tilt reveal" data-tilt style="--i:3"><div class="v">~<span data-count="40">40</span><small>%</small></div><div class="k">mid-task assistance</div></div>
     </div>
+    <p class="study-note reveal"><span class="study-who">New York · Maryland · Virginia<span class="sr-only">; </span><span class="study-bar" aria-hidden="true"></span>7 newer · 5 veterans</span><span class="sr-only">. </span>Mixing new and experienced regulators showed which problems were real usability issues, and which were just shortcuts veterans had learned.</p>
   </div>
 </section>
 
